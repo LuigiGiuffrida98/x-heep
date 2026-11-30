@@ -1,5 +1,9 @@
-from ..abstractions import BasePeripheral
+from typing import Literal, Optional
+
+from ..abstractions import Bytes, BasePeripheral
 import math
+
+YesNo = Literal["yes", "no"]
 
 
 class DMA(BasePeripheral):
@@ -19,17 +23,17 @@ class DMA(BasePeripheral):
     def __init__(
         self,
         address: int = None,
-        length: int = None,
-        ch_length: int = 0x100,
+        length: Optional[Bytes] = None,
+        ch_length: Bytes = 0x100,
         num_channels: int = 0x1,
         num_master_ports: int = 0x1,
         num_channels_per_master_port: int = 0x1,
         fifo_depth: int = 0x4,
-        addr_mode: str = "yes",
-        subaddr_mode: str = "yes",
-        hw_fifo_mode: str = "yes",
-        zero_padding: str = "yes",
-        is_included: str = "yes",
+        addr_mode: YesNo = "yes",
+        subaddr_mode: YesNo = "yes",
+        hw_fifo_mode: YesNo = "yes",
+        zero_padding: YesNo = "yes",
+        is_included: YesNo = "yes",
     ):
         """
         Initialize the DMA peripheral.
@@ -40,6 +44,12 @@ class DMA(BasePeripheral):
         :param int num_channels: The number of channels in the DMA.
         :param int num_master_ports: The number of master ports in the DMA.
         :param int num_channels_per_master_port: The number of channels per master port in the DMA.
+        :param int fifo_depth: Depth of the DMA FIFOs, in words: smaller saves area.
+        :param str addr_mode: Address mode: the destination addresses come from a list in memory.
+        :param str subaddr_mode: Subaddress mode: half words and bytes of each word read from the SPI flash go one by one.
+        :param str hw_fifo_mode: HW FIFO mode: data goes to and from a tightly-coupled accelerator.
+        :param str zero_padding: Zero padding of 2D transactions ("no" leaves out the processing unit).
+        :param str is_included: Whether the DMA is in the system at all.
         """
         super().__init__(
             address,

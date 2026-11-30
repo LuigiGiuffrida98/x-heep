@@ -1,16 +1,21 @@
+from typing import Optional
+
 from .cv32e40p import cv32e40p
 
 
 class cv32e40px(cv32e40p):
+    """
+    CV32E40P with the eXtension Interface (CV-X-IF) for custom coprocessors.
+    """
 
     def __init__(
         self,
-        fpu=None,
-        fpu_addmul_lat=None,
-        fpu_others_lat=None,
-        zfinx=None,
-        corev_pulp=None,
-        num_mhpmcounters=None,
+        fpu: Optional[bool] = None,
+        fpu_addmul_lat: Optional[int] = None,
+        fpu_others_lat: Optional[int] = None,
+        zfinx: Optional[bool] = None,
+        corev_pulp: Optional[bool] = None,
+        num_mhpmcounters: Optional[int] = None,
     ):
         super().__init__(
             fpu, fpu_addmul_lat, fpu_others_lat, zfinx, corev_pulp, num_mhpmcounters

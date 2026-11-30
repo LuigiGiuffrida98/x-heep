@@ -5,9 +5,14 @@
 # Author(s): Pacsort17, David Mallasén
 # Description: Peripheral abstract classes.
 
+import inspect
+from typing import Annotated, Optional
 from abc import (
     ABC,
 )  # Used to define abstract classes that cannot be instantiated, only well defined subclasses can be instantiated.
+
+Bytes = Annotated[int, "bytes"]
+"""A size in memory, in bytes: tools show and take it as a size (64 KB, 0x7000)."""
 
 
 class Peripheral(ABC):
@@ -23,10 +28,26 @@ class Peripheral(ABC):
     _address_offset: int = None
     _length: int = int("0x00010000", 16)  # default length of 64KB
 
+    def __new__(cls, *args, **kwargs):
+        # Remember the constructor arguments as given, for get_params(), whatever each subclass stores.
+        peripheral = super().__new__(cls)
+        given = inspect.signature(cls.__init__).bind_partial(
+            peripheral, *args, **kwargs
+        )
+        peripheral._params = {k: v for k, v in list(given.arguments.items())[1:]}
+        return peripheral
+
+    def get_params(self) -> dict:
+        """
+        :return: The arguments the peripheral was built with, by name; the others keep their default.
+        :rtype: dict
+        """
+        return dict(self._params)
+
     def __init__(
         self,
         offset=None,
-        length=None,
+        length: Optional[Bytes] = None,
         num_master_ports: int = 0,
     ):
         """

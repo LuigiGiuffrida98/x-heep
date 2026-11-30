@@ -1,5 +1,7 @@
+from typing import Literal, Optional
+
 from bus_type import BusType
-from ..abstractions import BasePeripheral
+from ..abstractions import Bytes, BasePeripheral
 
 
 class W25Q128JW_Controller(BasePeripheral):
@@ -9,7 +11,12 @@ class W25Q128JW_Controller(BasePeripheral):
 
     _name = "w25q128jw_controller"
 
-    def __init__(self, address: int = None, length: int = None, cache: str = "no"):
+    def __init__(
+        self,
+        address: int = None,
+        length: Optional[Bytes] = None,
+        cache: Literal["no", "yes"] = "no",
+    ):
         """
         Initialize the W25Q128JW controller peripheral.
 

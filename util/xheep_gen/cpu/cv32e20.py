@@ -1,14 +1,24 @@
+from typing import Literal, Optional, get_args
+
 from .cpu import CPU
+
+RV32M = Literal["RV32MNone", "RV32MSlow", "RV32MFast", "RV32MSingleCycle"]
 
 
 class cv32e20(CPU):
     """
+    Small RV32IMC core.
+
     Represents the CV32E20 CPU configuration with optional parameters.
     """
 
-    RV32M_MODES = {"RV32MNone", "RV32MSlow", "RV32MFast", "RV32MSingleCycle"}
+    RV32M_MODES = set(get_args(RV32M))
 
-    def __init__(self, rv32e=None, rv32m=None):
+    def __init__(self, rv32e: Optional[bool] = None, rv32m: Optional[RV32M] = None):
+        """
+        :param rv32e: RV32E base ISA: 16 registers instead of 32, for a smaller core.
+        :param rv32m: How the M extension multiplies and divides (RV32MNone leaves it out).
+        """
         super().__init__("cv32e20")
 
         if rv32e is not None:

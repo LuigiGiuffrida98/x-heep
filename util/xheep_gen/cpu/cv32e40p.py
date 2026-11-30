@@ -1,20 +1,32 @@
+from typing import Optional
+
 from .cpu import CPU
 
 
 class cv32e40p(CPU):
     """
+    Larger and faster core, with an optional FPU and the PULP DSP instructions.
+
     Represents the CV32E40P CPU configuration with optional parameters.
     """
 
     def __init__(
         self,
-        fpu=None,
-        fpu_addmul_lat=None,
-        fpu_others_lat=None,
-        zfinx=None,
-        corev_pulp=None,
-        num_mhpmcounters=None,
+        fpu: Optional[bool] = None,
+        fpu_addmul_lat: Optional[int] = None,
+        fpu_others_lat: Optional[int] = None,
+        zfinx: Optional[bool] = None,
+        corev_pulp: Optional[bool] = None,
+        num_mhpmcounters: Optional[int] = None,
     ):
+        """
+        :param fpu: Hardware floating-point unit (F extension).
+        :param fpu_addmul_lat: Pipeline registers of the FPU adder and multiplier. Needs the FPU.
+        :param fpu_others_lat: Pipeline registers of the other FPU operations. Needs the FPU.
+        :param zfinx: Floats in the integer registers (Zfinx), without a separate register file. Needs the FPU.
+        :param corev_pulp: PULP extensions: hardware loops, post-increment loads and stores, SIMD and DSP instructions.
+        :param num_mhpmcounters: Number of hardware performance counters.
+        """
         super().__init__("cv32e40p")
 
         if fpu is not None:

@@ -1,9 +1,17 @@
+from typing import Optional
+
 from .cpu import CPU
 
 
 class cv32e40x(CPU):
+    """
+    Core with the eXtension Interface (CV-X-IF) for custom coprocessors.
+    """
 
-    def __init__(self, num_mhpmcounters=None):
+    def __init__(self, num_mhpmcounters: Optional[int] = None):
+        """
+        :param num_mhpmcounters: Number of hardware performance counters.
+        """
         super().__init__("cv32e40x")
 
         if num_mhpmcounters is not None:

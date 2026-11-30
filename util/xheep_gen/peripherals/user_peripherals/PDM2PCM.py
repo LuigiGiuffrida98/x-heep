@@ -1,4 +1,6 @@
-from ..abstractions import UserPeripheral
+from typing import Optional
+
+from ..abstractions import Bytes, UserPeripheral
 
 
 class PDM2PCM(UserPeripheral):
@@ -14,7 +16,7 @@ class PDM2PCM(UserPeripheral):
     def __init__(
         self,
         address: int = None,
-        length: int = None,
+        length: Optional[Bytes] = None,
         cic_only: bool = True,
     ):
         """

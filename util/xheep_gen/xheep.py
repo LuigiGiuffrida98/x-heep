@@ -43,6 +43,9 @@ class XHeep(System):
     AVAILABLE_CPUS = ["cv32e20", "cv32e40p", "cv32e40px", "cv32e40x"]
     """Constant list of CPU names available for X-HEEP."""
 
+    AVAILABLE_BUS_TYPES = [BusType.onetoM, BusType.NtoM]
+    """Constant list of bus types available for X-HEEP (AXI is X-ALP's)."""
+
     _default_base_peripherals = [
         SOC_ctrl(),
         Bootrom(),
